@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.text.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+    xmlns:fx="http://javafx.com/fxml"
+    fx:controller="com.resumencaja.CajaGeneralController"
+    prefWidth="1000" prefHeight="700"
+    style="-fx-background-color: white">
+
+    <VBox spacing="20" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
+        AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+
+        <!-- Encabezado -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10" />
+            </padding>
+
+            <ImageView fitWidth="40" fitHeight="40">
+                <image>
+                    <Image url="@../../raspy.png" />
+                </image>
+            </ImageView>
+
+            <Label text="Caja General"
+                style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+            <Pane HBox.hgrow="ALWAYS" />
+
+            <Button onAction="#volverMenu"
+                style="-fx-background-color: #1976d2; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-background-radius: 10;
+                       -fx-padding: 6 16; -fx-font-size: 14px;">
+                <graphic>
+                    <FontIcon iconLiteral="fas-arrow-left" iconSize="18" iconColor="white" />
+                </graphic>
+            </Button>
+        </HBox>
+
+        <Separator />
+
+        <!-- Card de filtros -->
+        <VBox spacing="12"
+            style="-fx-background-color: white; -fx-background-radius: 12;
+                                  -fx-padding: 16; -fx-effect: dropshadow(gaussian, #bbb, 6, 0.2, 0, 1);">
+            <HBox spacing="12" alignment="CENTER">
+                <DatePicker fx:id="fechaInicio" promptText="Desde" />
+                <DatePicker fx:id="fechaFin" promptText="Hasta" />
+                <ComboBox fx:id="tipoFiltro" promptText="Todos" prefWidth="140" />
+                <TextField fx:id="montoFiltro" promptText="Monto mínimo" prefWidth="140" />
+
+                <Button onAction="#filtrarMovimientos"
+                    style="-fx-background-color: #4caf50; -fx-background-radius: 8;">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-search" iconSize="16" iconColor="white" />
+                    </graphic>
+                </Button>
+
+                <Button onAction="#limpiarFiltros"
+                    style="-fx-background-color: #f44336; -fx-background-radius: 8;">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-times" iconSize="16" iconColor="white" />
+                    </graphic>
+                </Button>
+            </HBox>
+        </VBox>
+
+        <!-- Tabla de movimientos -->
+        <VBox spacing="10"
+            style="-fx-background-color: white; -fx-background-radius: 12;
+                   -fx-padding: 16; -fx-effect: dropshadow(gaussian, #bbb, 6, 0.2, 0, 1);">
+
+
+            <TableView fx:id="tablaMovimientos" VBox.vgrow="ALWAYS"
+                style="-fx-background-radius: 12; -fx-border-radius: 12;">
+                <columns>
+                    <TableColumn fx:id="colFecha" text="📅 Fecha" prefWidth="150" />
+                    <TableColumn fx:id="colTipo" text="📌 Tipo" prefWidth="100" />
+                    <TableColumn fx:id="colMonto" text="💲 Monto" prefWidth="100" />
+                    <TableColumn fx:id="colDescripcion" text="📝 Descripción" prefWidth="300" />
+                    <TableColumn fx:id="colUsuario" text="👤 Usuario" prefWidth="150" />
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Exportación -->
+
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button onAction="#exportarPDF"
+                style="-fx-background-color: #e53935; -fx-text-fill: white; -fx-padding: 8 16; -fx-font-weight: bold; -fx-background-radius: 8;">
+                <graphic>
+                    <FontIcon iconLiteral="fas-file-pdf" iconSize="16" iconColor="white" />
+                </graphic>
+                <text>Exportar PDF</text>
+            </Button>
+            <Button onAction="#exportarExcel"
+                style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-padding: 8 16; -fx-font-weight: bold; -fx-background-radius: 8;">
+                <graphic>
+                    <FontIcon iconLiteral="fas-file-excel" iconSize="16" iconColor="white" />
+                </graphic>
+                <text>Exportar Excel</text>
+            </Button>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

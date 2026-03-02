@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.resumencaja.EgresosController"
+    prefWidth="1000" prefHeight="700"
+    style="-fx-background-color: white">
+
+    <VBox alignment="TOP_CENTER" spacing="20" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20"
+        AnchorPane.rightAnchor="20">
+
+        <!-- Encabezado -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitWidth="40" fitHeight="40">
+                <image>
+                    <Image url="@../../raspy.png" />
+                </image>
+            </ImageView>
+            <Label text="Egresos"
+                style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button onAction="#volverMenu"
+                style="-fx-background-color: #1976d2; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-background-radius: 10;
+                       -fx-padding: 6 16; -fx-font-size: 14px;">
+                <graphic>
+                    <FontIcon iconLiteral="fas-arrow-left" iconSize="18" iconColor="white" />
+                </graphic>
+
+            </Button>
+        </HBox>
+
+        <Separator />
+
+        <!-- Tarjeta central -->
+
+
+        <GridPane
+            alignment="CENTER" hgap="20" vgap="20"
+            style="-fx-background-color: white; -fx-padding: 30;
+         -fx-background-radius: 16;
+         -fx-effect: dropshadow(gaussian, #bbb, 8, 0.3, 0, 2);">
+
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="250" />
+                <ColumnConstraints halignment="LEFT" minWidth="250" />
+            </columnConstraints>
+
+            <!-- Tipo de Documento -->
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <FontIcon iconLiteral="fas-file-alt" iconSize="24" />
+                <Label text="Tipo de Documento:" style="-fx-font-size: 24px;" />
+            </HBox>
+            <ComboBox fx:id="tipoDocumentoBox"
+                prefWidth="280" prefHeight="50"
+                style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 20px;"
+                GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+            <!-- Número de Documento -->
+            <HBox fx:id="numeroDocumentoHBox" alignment="CENTER_LEFT" spacing="10"
+                GridPane.rowIndex="1" GridPane.columnIndex="0">
+                <FontIcon iconLiteral="fas-hashtag" iconSize="24" />
+                <Label fx:id="numeroDocumentoLabel" text="N° Documento:"
+                    style="-fx-font-size: 24px;" />
+            </HBox>
+            <TextField fx:id="numeroDocumentoField" promptText="Ej: 123456"
+                prefWidth="280" prefHeight="50"
+                style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 20px;"
+                GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+            <!-- Monto -->
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                GridPane.rowIndex="2" GridPane.columnIndex="0">
+                <FontIcon iconLiteral="fas-dollar-sign" iconSize="24" />
+                <Label text="Monto:" style="-fx-font-size: 24px;" />
+            </HBox>
+            <TextField fx:id="montoField" promptText="Ej: 15000"
+                prefWidth="280" prefHeight="50"
+                style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 20px;"
+                GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+
+        </GridPane>
+        <!-- Botón Registrar -->
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button fx:id="registrarEgresoBtn" text="Registrar" onAction="#registrarEgreso"
+                GridPane.rowIndex="3" GridPane.columnIndex="1"
+                style="-fx-background-color: #43a047;
+               -fx-text-fill: white;
+               -fx-font-weight: bold;
+               -fx-font-size: 24px;
+               -fx-background-radius: 10;">
+                <graphic>
+                    <FontIcon iconLiteral="fas-save" iconSize="24" iconColor="white" />
+                </graphic>
+            </Button>
+        </HBox>
+    </VBox>
+
+
+</AnchorPane>

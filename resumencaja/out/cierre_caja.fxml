@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+    fx:controller="com.resumencaja.CierreCajaController"
+    prefWidth="1000" prefHeight="700"
+    style="-fx-background-color: white">
+
+    <VBox alignment="TOP_CENTER" spacing="20" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20"
+        AnchorPane.rightAnchor="20">
+
+        <!-- Encabezado -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitWidth="40" fitHeight="40">
+                <image>
+                    <Image url="@../../raspy.png" />
+                </image>
+            </ImageView>
+            <Label text="Cierre de Caja"
+                style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button onAction="#volverMenu"
+                style="-fx-background-color: #1976d2; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-background-radius: 10;
+                       -fx-padding: 6 16; -fx-font-size: 14px;">
+                <graphic>
+                    <FontIcon iconLiteral="fas-arrow-left" iconSize="18" iconColor="white" />
+                </graphic>
+
+            </Button>
+        </HBox>
+
+        <Separator />
+
+        <GridPane alignment="CENTER" hgap="20" vgap="20"
+            style="-fx-background-color: white; -fx-padding: 30;
+                 -fx-background-radius: 16;
+                 -fx-effect: dropshadow(gaussian, #bbb, 8, 0.3, 0, 2);">
+
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="250" />
+                <ColumnConstraints halignment="LEFT" minWidth="250" />
+            </columnConstraints>
+
+            <!-- Saldo actual -->
+            <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="0"
+                GridPane.columnIndex="0">
+                <FontIcon iconLiteral="fas-piggy-bank" iconSize="18" />
+                <Label text="Saldo actual del sistema:"
+                    style="-fx-font-size: 24px; " />
+            </HBox>
+            <Label fx:id="saldoSistemaLabel" text="\$0"
+                GridPane.rowIndex="0" GridPane.columnIndex="1"
+                style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+            <!-- Efectivo contado -->
+            <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="1"
+                GridPane.columnIndex="0">
+                <FontIcon iconLiteral="fas-cash-register" iconSize="18" />
+                <Label text="Efectivo contado (en caja):"
+                    style="-fx-font-size: 24px; " />
+            </HBox>
+            <TextField fx:id="efectivoContadoField" promptText="Ej: 15000"
+                GridPane.rowIndex="1" GridPane.columnIndex="1"
+                prefWidth="250" style="-fx-font-size: 24px; -fx-background-radius: 8;" />
+
+            <!-- Diferencia -->
+            <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="2"
+                GridPane.columnIndex="0">
+                <FontIcon iconLiteral="fas-exclamation-triangle" iconSize="18" />
+                <Label text="Diferencia calculada:"
+                    style="-fx-font-size: 24px; " />
+            </HBox>
+            <Label fx:id="diferenciaLabel" text="\$0"
+                GridPane.rowIndex="2" GridPane.columnIndex="1"
+                style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #388e3c;" />
+
+
+        </GridPane>
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button fx:id="registrarBtn" onAction="#registrarCierre" text="Registrar Cierre"
+                GridPane.rowIndex="3" GridPane.columnIndex="1"
+                style="-fx-background-color: #43a047;
+               -fx-text-fill: white;
+               -fx-font-weight: bold;
+               -fx-padding: 10 20;
+               -fx-font-size: 24px;
+               -fx-background-radius: 10;">
+                <graphic>
+                    <FontIcon iconLiteral="fas-save" iconSize="24" iconColor="white" />
+                </graphic>
+            </Button>
+        </HBox>
+    </VBox>
+</AnchorPane>

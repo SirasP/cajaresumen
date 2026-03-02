@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.chart.PieChart?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+   fx:controller="com.resumencaja.ResumenDiarioController"
+   prefWidth="700" prefHeight="700"
+   style="-fx-background-color: white;">
+
+   <VBox alignment="TOP_CENTER" spacing="25" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="30"
+      AnchorPane.rightAnchor="30">
+
+      <!-- Encabezado -->
+      <HBox alignment="CENTER_LEFT" spacing="10">
+         <padding>
+            <Insets top="10" right="10" bottom="10" left="10" />
+         </padding>
+
+         <ImageView fitWidth="40" fitHeight="40">
+            <image>
+               <Image url="@/raspy.png" />
+            </image>
+         </ImageView>
+
+         <Label text="Caja Resumen"
+            style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+         <Pane HBox.hgrow="ALWAYS" />
+
+         <Button onAction="#volverMenu"
+            style="-fx-background-color: #1976d2; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 6 16; -fx-font-size: 14px;">
+            <graphic>
+               <FontIcon iconLiteral="fas-arrow-left" iconSize="18" iconColor="white" />
+            </graphic>
+         </Button>
+      </HBox>
+
+      <Separator />
+
+      <HBox alignment="CENTER" spacing="20">
+         <VBox spacing="16"
+            HBox.hgrow="ALWAYS"
+            style="-fx-background-color: white; -fx-background-radius: 12;
+                -fx-padding: 16;
+                -fx-effect: dropshadow(gaussian, #bbb, 6, 0.2, 0, 1);">
+
+            <HBox spacing="12" alignment="CENTER">
+               <ComboBox fx:id="usuarioBox" promptText="Todos"
+                  prefWidth="200"
+                  style="-fx-background-radius: 6;" />
+               <DatePicker fx:id="selectorFecha" />
+               <ComboBox fx:id="comboTipo" promptText="Todos" />
+               <FontIcon iconLiteral="fas-search" iconSize="16" iconColor="#555" />
+               <TextField fx:id="campoBusqueda"
+                  promptText="Buscar motivo o usuario"
+                  prefWidth="200"
+                  style="-fx-background-radius: 8;" />
+            </HBox>
+
+         </VBox>
+      </HBox>
+
+
+      <!-- Totales + gráfico -->
+      <HBox spacing="20" alignment="CENTER">
+
+         <!-- Ingresos -->
+         <VBox alignment="CENTER" spacing="10" prefWidth="150" maxHeight="120"
+            style="-fx-background-color: white; -fx-padding: 12;
+             -fx-background-radius: 12;
+             -fx-effect: dropshadow(gaussian, #bbb, 6, 0.2, 0, 1);">
+
+            <FontIcon iconLiteral="fas-coins" iconSize="22" iconColor="#4caf50" />
+            <Label text="Ingresos" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+            <Label fx:id="ingresosLabel" text="\$0"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #4caf50;" />
+         </VBox>
+
+         <!-- Egresos -->
+         <VBox alignment="CENTER" spacing="10" prefWidth="150" maxHeight="120"
+            style="-fx-background-color: white; -fx-padding: 12;
+             -fx-background-radius: 12;
+             -fx-effect: dropshadow(gaussian, #bbb, 6, 0.2, 0, 1);">
+
+            <FontIcon iconLiteral="fas-money-bill-wave" iconSize="22" iconColor="#e53935" />
+            <Label text="Egresos" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+            <Label fx:id="egresosLabel" text="\$0"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #e53935;" />
+         </VBox>
+
+         <!-- Saldo -->
+         <VBox alignment="CENTER" spacing="10" prefWidth="150" maxHeight="120"
+            style="-fx-background-color: white; -fx-padding: 12;
+             -fx-background-radius: 12;
+             -fx-effect: dropshadow(gaussian, #bbb, 6, 0.2, 0, 1);">
+
+            <FontIcon iconLiteral="fas-wallet" iconSize="22" iconColor="#333" />
+            <Label text="Saldo" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+            <Label fx:id="saldoLabel" text="\$0"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+         </VBox>
+
+
+      </HBox>
+
+
+      <!-- Tabla -->
+      <!-- Tabla de movimientos -->
+      <VBox spacing="10"
+         style="-fx-background-color: white; -fx-background-radius: 12;
+             -fx-padding: 16;
+             -fx-effect: dropshadow(gaussian, #bbb, 6, 0.2, 0, 1);">
+
+         <TableView fx:id="tablaMovimientos" prefHeight="240"
+            style="-fx-background-radius: 8; -fx-border-color: #ddd; -fx-border-radius: 8;">
+            <columns>
+               <TableColumn fx:id="colHora" text="⏰ Hora" prefWidth="100" />
+               <TableColumn fx:id="colTipo" text="📂 Tipo" prefWidth="100" />
+               <TableColumn fx:id="colMotivo" text="📝 Descripción" prefWidth="100" />
+               <TableColumn fx:id="colMonto" text="💲 Monto" prefWidth="100" />
+               <TableColumn fx:id="colMetodoPago" text="💲 Metodo Pago" prefWidth="120" />
+               <TableColumn fx:id="colUsuario" text="👤 Usuario" prefWidth="150" />
+               <TableColumn fx:id="colTipoDoc" text="📑 Tipo Doc" prefWidth="120" />
+               <TableColumn fx:id="colNroDoc" text="🔢 N° Doc" prefWidth="120" />
+
+               <TableColumn fx:id="colAcciones" text="Acciones" />
+
+            </columns>
+         </TableView>
+      </VBox>
+
+
+      <!-- Botones de exportación -->
+      <HBox spacing="12" alignment="CENTER_RIGHT">
+         <Button onAction="#exportarPDF"
+            style="-fx-background-color: #e53935; -fx-text-fill: white; -fx-padding: 8 16; -fx-font-weight: bold; -fx-background-radius: 8;">
+            <graphic>
+               <FontIcon iconLiteral="fas-file-pdf" iconSize="16" iconColor="white" />
+            </graphic>
+            <text>Exportar PDF</text>
+         </Button>
+         <Button onAction="#exportarExcel"
+            style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-padding: 8 16; -fx-font-weight: bold; -fx-background-radius: 8;">
+            <graphic>
+               <FontIcon iconLiteral="fas-file-excel" iconSize="16" iconColor="white" />
+            </graphic>
+            <text>Exportar Excel</text>
+         </Button>
+      </HBox>
+
+   </VBox>
+</AnchorPane>

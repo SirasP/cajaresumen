@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+    fx:controller="com.resumencaja.LoginController"
+    prefWidth="820" prefHeight="820"
+    style="-fx-background-color: #f4f6f8;">
+
+    <VBox alignment="CENTER" spacing="20"
+        AnchorPane.topAnchor="30" AnchorPane.bottomAnchor="30"
+        AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20"
+        style="-fx-background-color: white; -fx-background-radius: 12;
+                 -fx-padding: 30; -fx-effect: dropshadow(gaussian, #ccc, 10, 0.2, 0, 2);">
+
+        <!-- Logo -->
+        <ImageView fitWidth="80" fitHeight="80">
+            <image>
+                <Image url="@/raspy.png" />
+            </image>
+        </ImageView>
+        <!-- Título -->
+        <Label text="Bienvenido a Caja Resumen"
+            style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+        <!-- Usuario con ícono -->
+        <HBox spacing="8" alignment="CENTER_LEFT"
+            style="-fx-background-color: #eef2f7; -fx-background-radius: 10; -fx-padding: 8;">
+            <FontIcon iconLiteral="fas-user" iconSize="16" iconColor="#555" />
+            <TextField fx:id="usuarioField"
+                promptText="Usuario"
+                onKeyPressed="#manejarEnter"
+                style="-fx-background-color: transparent; -fx-border-color: transparent;" />
+        </HBox>
+
+        <!-- Contraseña con ícono -->
+        <HBox spacing="8" alignment="CENTER_LEFT"
+            style="-fx-background-color: #eef2f7; -fx-background-radius: 10; -fx-padding: 8;">
+            <FontIcon iconLiteral="fas-lock" iconSize="16" iconColor="#555" />
+            <PasswordField fx:id="contrasenaField"
+                promptText="Contraseña"
+                onKeyPressed="#manejarEnter"
+                style="-fx-background-color: transparent; -fx-border-color: transparent;" />
+        </HBox>
+
+        <!-- Botón -->
+        <Button onAction="#handleLogin"
+            style="-fx-background-color: #2196f3; -fx-text-fill: white;
+               -fx-font-weight: bold; -fx-background-radius: 10;
+               -fx-padding: 10 24; -fx-font-size: 14px;">
+
+            <graphic>
+                <FontIcon iconLiteral="fas-sign-in-alt" iconSize="16" iconColor="white" />
+            </graphic>
+            <text>Ingresar</text>
+
+        </Button>
+
+        <!-- Mensaje de error -->
+        <Label fx:id="mensajeLabel"
+            alignment="CENTER"
+            text=""
+            textFill="#d32f2f"
+            style="-fx-font-weight: bold;"
+            wrapText="true" maxWidth="280" />
+    </VBox>
+
+</AnchorPane>
